@@ -1,9 +1,15 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowLeft, CheckCircle, Truck, Wrench } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { ArrowLeft, CheckCircle, Truck, Wrench, Flame, Clock } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import useFestivalStore from '@/hooks/use-festival-store';
+import { generateProducts } from '@/lib/data';
+import type { Product } from '@/lib/types';
+import { useState, useEffect } from 'react';
 
 const heroImage = PlaceHolderImages.find(img => img.id === 'hero-background');
 const categoryImages = {
@@ -23,6 +29,104 @@ const features = [
   { icon: <Truck className="h-10 w-10 text-accent" />, title: 'ارسال سریع', description: 'سفارشات شما در کوتاه‌ترین زمان ممکن ارسال می‌گردد.' },
   { icon: <Wrench className="h-10 w-10 text-accent" />, title: 'پشتیبانی فنی', description: 'تیم متخصص ما آماده پاسخگویی به سوالات شماست.' },
 ];
+
+
+function FestivalSection() {
+  const { isActive, days, hours, discount, productIds } = useFestivalStore();
+  const [products, setProducts] = useState<Product[]>([]);
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  useEffect(() => {
+    setProducts(generateProducts());
+  }, []);
+
+  useEffect(() => {
+    if (!isActive) return;
+
+    const totalSeconds = (days * 24 * 60 * 60) + (hours * 60 * 60);
+    let remainingSeconds = totalSeconds;
+
+    const interval = setInterval(() => {
+      remainingSeconds -= 1;
+      if (remainingSeconds < 0) {
+        clearInterval(interval);
+        return;
+      }
+      
+      const d = Math.floor(remainingSeconds / (3600 * 24));
+      const h = Math.floor((remainingSeconds % (3600 * 24)) / 3600);
+      const m = Math.floor((remainingSeconds % 3600) / 60);
+      const s = Math.floor(remainingSeconds % 60);
+      
+      setTimeLeft({ days: d, hours: h, minutes: m, seconds: s });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [isActive, days, hours]);
+
+  if (!isActive || productIds.length === 0) {
+    return null;
+  }
+
+  const festivalProducts = products.filter(p => productIds.includes(p.id));
+
+  return (
+    <section className="bg-destructive/10 border-2 border-dashed border-destructive rounded-lg p-8">
+      <div className="text-center mb-8">
+        <h2 className="text-3xl font-bold font-headline text-destructive flex items-center justify-center gap-2">
+          <Flame className="h-8 w-8" />
+          جشنواره فروش ویژه
+        </h2>
+        <p className="text-muted-foreground mt-2">محصولات منتخب با تخفیف استثنایی!</p>
+        <div className="mt-4 flex items-center justify-center gap-4 text-xl font-bold font-mono bg-card p-3 rounded-lg max-w-sm mx-auto">
+            <Clock className="h-6 w-6 text-primary"/>
+            <div className="flex gap-1 items-baseline"><span>{String(timeLeft.days).padStart(2, '0')}</span><span className="text-sm">روز</span></div>:
+            <div className="flex gap-1 items-baseline"><span>{String(timeLeft.hours).padStart(2, '0')}</span><span className="text-sm">ساعت</span></div>:
+            <div className="flex gap-1 items-baseline"><span>{String(timeLeft.minutes).padStart(2, '0')}</span><span className="text-sm">دقیقه</span></div>:
+            <div className="flex gap-1 items-baseline"><span>{String(timeLeft.seconds).padStart(2, '0')}</span><span className="text-sm">ثانیه</span></div>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {festivalProducts.map((product) => {
+          const discountedPrice = product.price ? product.price * (1 - discount / 100) : null;
+          return (
+             <Link key={product.id} href="/products">
+              <Card className="hover:shadow-xl transition-shadow duration-300 overflow-hidden group bg-card">
+                <CardHeader className="p-0">
+                    <div className="relative h-48">
+                      <Image
+                        src={product.imageUrl}
+                        alt={product.name}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        data-ai-hint={product.imageHint}
+                      />
+                       <div className="absolute top-2 left-2 bg-destructive text-destructive-foreground font-bold text-lg p-2 rounded-full">
+                          <span>%{discount}</span>
+                      </div>
+                    </div>
+                </CardHeader>
+                <CardContent className="p-4">
+                  <CardTitle className="font-headline text-lg truncate">{product.name}</CardTitle>
+                  <CardDescription className="text-muted-foreground mt-1">{product.carModel}</CardDescription>
+                  <div className="mt-4">
+                    {product.price && discountedPrice && (
+                       <p className="text-sm text-muted-foreground line-through">{new Intl.NumberFormat('fa-IR').format(product.price)} تومان</p>
+                    )}
+                    <p className="text-xl font-bold text-primary">
+                        {discountedPrice ? `${new Intl.NumberFormat('fa-IR').format(discountedPrice)} تومان` : 'قیمت ویژه'}
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+          )
+        })}
+      </div>
+    </section>
+  );
+}
+
 
 export default function HomePage() {
   return (
@@ -53,6 +157,9 @@ export default function HomePage() {
           </Button>
         </div>
       </section>
+
+      {/* Festival Section */}
+      <FestivalSection />
 
       {/* Categories Section */}
       <section>

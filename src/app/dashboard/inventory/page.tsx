@@ -6,11 +6,12 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { Edit, Save, X } from 'lucide-react';
+import { Edit, Save, X, Link as LinkIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { Product } from '@/lib/types';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
 
 export default function InventoryPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -59,13 +60,10 @@ export default function InventoryPage() {
       })
     );
     
-    if (productName) {
-        toast({
-          title: 'موفقیت',
-          description: `موجودی محصول "${productName}" با موفقیت بروزرسانی شد.`,
-        });
-    }
-
+    toast({
+      title: 'موفقیت',
+      description: `موجودی محصول "${productName}" با موفقیت بروزرسانی شد.`,
+    });
 
     handleCancelClick();
   };
@@ -76,8 +74,14 @@ export default function InventoryPage() {
 
   return (
     <Card>
-      <CardHeader>
+      <CardHeader className="flex flex-row justify-between items-center">
         <CardTitle>مدیریت موجودی انبار</CardTitle>
+         <Button asChild variant="outline">
+          <Link href="/dashboard/pricing">
+            <LinkIcon className="ml-2 h-4 w-4" />
+            ویرایش قیمت‌ها
+          </Link>
+        </Button>
       </CardHeader>
       <CardContent>
         <Table>

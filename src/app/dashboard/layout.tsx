@@ -8,6 +8,7 @@ import {
   Settings,
   Wrench,
   DollarSign,
+  Flame,
 } from 'lucide-react';
 import {
   SidebarProvider,
@@ -75,7 +76,7 @@ export default function DashboardLayout({
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild tooltip="گزارشات">
-                  <Link href="#">
+                  <Link href="/dashboard/reports">
                     <LineChart />
                     <span>گزارشات</span>
                   </Link>
@@ -86,6 +87,14 @@ export default function DashboardLayout({
                   <Link href="/dashboard/pricing">
                     <DollarSign />
                     <span>مدیریت قیمت</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="جشنواره">
+                  <Link href="/dashboard/festival">
+                    <Flame />
+                    <span>جشنواره</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
