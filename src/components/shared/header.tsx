@@ -17,16 +17,23 @@ const navLinks = [
 export default function Header() {
   const { getTotalItems } = useCartStore();
   const [totalItems, setTotalItems] = useState(0);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   // This useEffect ensures that we get the cart count on the client-side
   // to avoid hydration mismatch errors.
   useEffect(() => {
-    setTotalItems(getTotalItems());
-    const unsubscribe = useCartStore.subscribe(
-      (state) => setTotalItems(state.getTotalItems())
-    );
-    return () => unsubscribe();
-  }, [getTotalItems]);
+    if (isClient) {
+        setTotalItems(getTotalItems());
+        const unsubscribe = useCartStore.subscribe(
+          (state) => setTotalItems(state.getTotalItems())
+        );
+        return () => unsubscribe();
+    }
+  }, [isClient, getTotalItems]);
 
   return (
     <header className="bg-primary shadow-md">
@@ -50,7 +57,7 @@ export default function Header() {
              <Button asChild variant="ghost" size="icon" className="relative text-primary-foreground/80 hover:text-primary-foreground">
               <Link href="/cart">
                 <ShoppingCart className="h-5 w-5" />
-                {totalItems > 0 && (
+                {isClient && totalItems > 0 && (
                   <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-accent-foreground text-xs font-bold">
                     {totalItems}
                   </span>

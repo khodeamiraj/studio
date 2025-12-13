@@ -38,15 +38,13 @@ export default function CheckoutPage() {
   const router = useRouter();
   const { toast } = useToast();
   
-  // Client-side state to prevent hydration errors
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [isClient, setIsClient] = useState(false);
   
   useEffect(() => {
+    setIsClient(true);
     const currentItems = useCartStore.getState().items;
     if (currentItems.length === 0) {
       router.replace('/products');
-    } else {
-      setCartItems(currentItems);
     }
   }, [router]);
   
@@ -67,7 +65,7 @@ export default function CheckoutPage() {
   function onSubmit(values: z.infer<typeof checkoutSchema>) {
     console.log('Order submitted:', {
       customer: values,
-      items: cartItems,
+      items: items,
       total: getTotalPrice(),
     });
     
@@ -82,8 +80,12 @@ export default function CheckoutPage() {
 
   const totalPrice = getTotalPrice();
 
-  if (cartItems.length === 0) {
-    return null; // Or a loading indicator
+  if (!isClient || items.length === 0) {
+    return (
+        <div className="text-center py-20">
+            <h2 className="mt-4 text-2xl font-bold">در حال بارگذاری...</h2>
+        </div>
+    );
   }
 
   return (
@@ -220,7 +222,7 @@ export default function CheckoutPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <ul className="space-y-2">
-              {cartItems.map(item => (
+              {items.map(item => (
                 <li key={item.product.id} className="flex justify-between items-center text-sm">
                   <span className="truncate pr-2">{item.product.name} (x{item.quantity})</span>
                   <span className="font-mono whitespace-nowrap">{new Intl.NumberFormat('fa-IR').format((item.product.price || 0) * item.quantity)} تومان</span>

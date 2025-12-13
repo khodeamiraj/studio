@@ -76,16 +76,25 @@ function CartItemRow({ item }: { item: CartItem }) {
 }
 
 export default function CartPage() {
-  const { items, getTotalPrice, clearCart } = useCartStore();
-  // Using a state to ensure client-side data is rendered correctly
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  
+  const { items, getTotalPrice } = useCartStore();
+  const [isClient, setIsClient] = useState(false);
+
   useEffect(() => {
-    setCartItems(items);
-  }, [items]);
+    setIsClient(true);
+  }, []);
 
 
-  if (cartItems.length === 0) {
+  if (!isClient) {
+    // Render a loading state or nothing on the server
+    return (
+        <div className="text-center py-20">
+            <ShoppingCart className="mx-auto h-16 w-16 text-muted-foreground animate-pulse" />
+            <h2 className="mt-4 text-2xl font-bold">در حال بارگذاری سبد خرید...</h2>
+        </div>
+    );
+  }
+
+  if (items.length === 0) {
     return (
       <div className="text-center py-20">
         <ShoppingCart className="mx-auto h-16 w-16 text-muted-foreground" />
@@ -120,7 +129,7 @@ export default function CartPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {cartItems.map((item) => (
+            {items.map((item) => (
               <CartItemRow key={item.product.id} item={item} />
             ))}
           </TableBody>
