@@ -79,12 +79,14 @@ function FestivalSection() {
           جشنواره فروش ویژه
         </h2>
         <p className="text-muted-foreground mt-2">محصولات منتخب با تخفیف استثنایی!</p>
-        <div className="mt-4 flex items-center justify-center gap-1 sm:gap-4 text-base sm:text-xl font-bold font-mono bg-card p-3 rounded-lg max-w-sm mx-auto">
-            <Clock className="h-6 w-6 text-primary"/>
-            <div className="flex gap-1 items-baseline"><span>{String(timeLeft.days).padStart(2, '0')}</span><span className="text-xs">روز</span></div>:
-            <div className="flex gap-1 items-baseline"><span>{String(timeLeft.hours).padStart(2, '0')}</span><span className="text-xs">ساعت</span></div>:
-            <div className="flex gap-1 items-baseline"><span>{String(timeLeft.minutes).padStart(2, '0')}</span><span className="text-xs">دقیقه</span></div>:
-            <div className="flex gap-1 items-baseline"><span>{String(timeLeft.seconds).padStart(2, '0')}</span><span className="text-xs">ثانیه</span></div>
+        <div className="mt-4 bg-card p-3 rounded-lg max-w-sm mx-auto overflow-x-auto whitespace-nowrap">
+            <div className="flex items-center justify-center gap-1 sm:gap-2 text-sm sm:text-xl font-bold font-mono min-w-max">
+                <Clock className="h-6 w-6 text-primary"/>
+                <div className="flex gap-1 items-baseline"><span>{String(timeLeft.days).padStart(2, '0')}</span><span className="text-xs">روز</span></div>:
+                <div className="flex gap-1 items-baseline"><span>{String(timeLeft.hours).padStart(2, '0')}</span><span className="text-xs">ساعت</span></div>:
+                <div className="flex gap-1 items-baseline"><span>{String(timeLeft.minutes).padStart(2, '0')}</span><span className="text-xs">دقیقه</span></div>:
+                <div className="flex gap-1 items-baseline"><span>{String(timeLeft.seconds).padStart(2, '0')}</span><span className="text-xs">ثانیه</span></div>
+            </div>
         </div>
       </div>
       <Carousel
