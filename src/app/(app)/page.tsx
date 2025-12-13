@@ -10,6 +10,7 @@ import useFestivalStore from '@/hooks/use-festival-store';
 import { generateProducts } from '@/lib/data';
 import type { Product } from '@/lib/types';
 import { useState, useEffect } from 'react';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 
 const heroImage = PlaceHolderImages.find(img => img.id === 'hero-background');
 const categoryImages = {
@@ -86,41 +87,54 @@ function FestivalSection() {
             <div className="flex gap-1 items-baseline"><span>{String(timeLeft.seconds).padStart(2, '0')}</span><span className="text-sm">ثانیه</span></div>
         </div>
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {festivalProducts.map((product) => {
-          const discountedPrice = product.price ? product.price * (1 - discount / 100) : null;
-          return (
-             <Link key={product.id} href={`/products/${product.id}`}>
-                <Card className="hover:shadow-xl transition-shadow duration-300 group bg-card flex overflow-hidden">
-                    <div className="relative w-32 h-32 flex-shrink-0">
-                      <Image
-                        src={product.imageUrl}
-                        alt={product.name}
-                        fill
-                        className="object-cover"
-                        data-ai-hint={product.imageHint}
-                      />
-                       <div className="absolute top-1 left-1 bg-destructive text-destructive-foreground font-bold text-sm p-1.5 rounded-full leading-none">
-                          <span>%{discount}</span>
+      <Carousel
+        opts={{
+          align: 'start',
+          loop: true,
+          direction: 'rtl',
+        }}
+        className="w-full"
+      >
+        <CarouselContent className="-ml-4">
+          {festivalProducts.map((product) => {
+            const discountedPrice = product.price ? product.price * (1 - discount / 100) : null;
+            return (
+              <CarouselItem key={product.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                 <Link href={`/products/${product.id}`}>
+                    <Card className="hover:shadow-xl transition-shadow duration-300 group bg-card flex overflow-hidden h-full">
+                        <div className="relative w-32 h-32 flex-shrink-0">
+                          <Image
+                            src={product.imageUrl}
+                            alt={product.name}
+                            fill
+                            className="object-cover"
+                            data-ai-hint={product.imageHint}
+                          />
+                           <div className="absolute top-1 left-1 bg-destructive text-destructive-foreground font-bold text-sm p-1.5 rounded-full leading-none">
+                              <span>%{discount}</span>
+                          </div>
+                        </div>
+                    <div className="p-3 flex flex-col justify-center">
+                      <CardTitle className="font-headline text-base truncate">{product.name}</CardTitle>
+                      <CardDescription className="text-muted-foreground text-sm mt-1">{product.carModel}</CardDescription>
+                      <div className="mt-2">
+                        {product.price && discountedPrice && (
+                           <p className="text-xs text-muted-foreground line-through">{new Intl.NumberFormat('fa-IR').format(product.price)} تومان</p>
+                        )}
+                        <p className="text-lg font-bold text-primary">
+                            {discountedPrice ? `${new Intl.NumberFormat('fa-IR').format(discountedPrice)} تومان` : 'قیمت ویژه'}
+                        </p>
                       </div>
                     </div>
-                <div className="p-3 flex flex-col justify-center">
-                  <CardTitle className="font-headline text-base truncate">{product.name}</CardTitle>
-                  <CardDescription className="text-muted-foreground text-sm mt-1">{product.carModel}</CardDescription>
-                  <div className="mt-2">
-                    {product.price && discountedPrice && (
-                       <p className="text-xs text-muted-foreground line-through">{new Intl.NumberFormat('fa-IR').format(product.price)} تومان</p>
-                    )}
-                    <p className="text-lg font-bold text-primary">
-                        {discountedPrice ? `${new Intl.NumberFormat('fa-IR').format(discountedPrice)} تومان` : 'قیمت ویژه'}
-                    </p>
-                  </div>
-                </div>
-              </Card>
-            </Link>
-          )
-        })}
-      </div>
+                  </Card>
+                </Link>
+              </CarouselItem>
+            )
+          })}
+        </CarouselContent>
+        <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
+        <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
+      </Carousel>
     </section>
   );
 }
