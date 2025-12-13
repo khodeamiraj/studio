@@ -56,27 +56,28 @@ export default function PricingPage() {
     handleCancelClick();
   };
 
-  const handleStockToggle = (productId: string, currentStock: number) => {
-     // We need to keep the original stock value to restore it.
-     // A better approach would be to store original stock separately if it's complex.
-     // For this toggle, we'll just use a placeholder if restoring.
-    const originalStockValue = allProducts.find(p => p.id === productId)?.stock === 0 ? 100 : allProducts.find(p => p.id === productId)?.stock;
+  const handleStockToggle = (productId: string) => {
+    let productName = '';
+    let newStock = 0;
 
     setAllProducts(prevProducts =>
       prevProducts.map(p => {
         if (p.id === productId) {
-          const newStock = p.stock > 0 ? 0 : (originalStockValue || 100);
-          
-          toast({
-            title: 'موفقیت',
-            description: `وضعیت موجودی محصول "${p.name}" به ${newStock > 0 ? 'موجود' : 'ناموجود'} تغییر کرد.`,
-          });
-          
+          productName = p.name;
+          const originalStockValue = p.stock === 0 ? 100 : p.stock;
+          newStock = p.stock > 0 ? 0 : (originalStockValue || 100);
           return { ...p, stock: newStock };
         }
         return p;
       })
     );
+
+    if (productName) {
+      toast({
+        title: 'موفقیت',
+        description: `وضعیت موجودی محصول "${productName}" به ${newStock > 0 ? 'موجود' : 'ناموجود'} تغییر کرد.`,
+      });
+    }
   };
   
   if (allProducts.length === 0) {
@@ -121,7 +122,7 @@ export default function PricingPage() {
                         <Switch
                             id={`stock-switch-${product.id}`}
                             checked={product.stock > 0}
-                            onCheckedChange={() => handleStockToggle(product.id, product.stock)}
+                            onCheckedChange={() => handleStockToggle(product.id)}
                             aria-label="Toggle stock status"
                         />
                         <Label htmlFor={`stock-switch-${product.id}`}>
