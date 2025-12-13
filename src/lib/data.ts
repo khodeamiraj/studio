@@ -162,22 +162,29 @@ const getImage = (type: Product['type']) => {
     }
 }
 
-export const products: Product[] = rawProducts.map((p, index) => {
-    const { type, carModel, category } = getTypeAndModel(p.name, p);
-    const { url, hint } = getImage(type);
-    return {
-        id: `${index + 1}`,
-        name: p.name,
-        productCode: generateProductCode(),
-        price: p.price,
-        stock: Math.floor(Math.random() * 200) + 10,
-        type: type,
-        carModel: carModel,
-        category: category,
-        imageUrl: url,
-        imageHint: hint
-    };
-});
+export const generateProducts = (): Product[] => {
+    productCounter = 0; // Reset counter for consistent codes
+    return rawProducts.map((p, index) => {
+        const { type, carModel, category } = getTypeAndModel(p.name, p);
+        const { url, hint } = getImage(type);
+        return {
+            id: `${index + 1}`,
+            name: p.name,
+            productCode: generateProductCode(),
+            price: p.price,
+            stock: Math.floor(Math.random() * 200) + 10,
+            type: type,
+            carModel: carModel,
+            category: category,
+            imageUrl: url,
+            imageHint: hint
+        };
+    });
+}
+
+// Initial empty array for server render
+export const products: Product[] = [];
+
 
 export const orders: Order[] = [
     { id: 'ORD-001', customerName: 'شرکت بهمن موتور', date: '2024-05-01', total: 12500000, status: 'تحویل داده شده', items: [{ productId: '19', quantity: 1, price: 8798000 }, { productId: '73', quantity: 5, price: 300000 }] },

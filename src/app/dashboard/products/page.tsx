@@ -1,6 +1,6 @@
 'use client';
 
-import { products } from '@/lib/data';
+import { generateProducts } from '@/lib/data';
 import type { Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,12 +9,16 @@ import { Badge } from '@/components/ui/badge';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 import { MoreHorizontal, PlusCircle, Edit, Trash2 } from 'lucide-react';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { EditPriceDialog } from '@/components/dashboard/edit-price-dialog';
 
 export default function ProductsPage() {
-  const [allProducts, setAllProducts] = useState<Product[]>(products);
+  const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+
+  useEffect(() => {
+    setAllProducts(generateProducts());
+  }, []);
 
   const handlePriceUpdate = (productId: string, newPrice: number) => {
     setAllProducts(prevProducts =>
@@ -24,6 +28,10 @@ export default function ProductsPage() {
     );
     setEditingProduct(null);
   };
+  
+  if (allProducts.length === 0) {
+    return <div>در حال بارگذاری محصولات...</div>
+  }
 
   return (
     <>

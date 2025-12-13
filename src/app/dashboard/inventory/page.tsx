@@ -1,4 +1,6 @@
-import { products } from '@/lib/data';
+'use client';
+
+import { generateProducts } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -6,13 +8,25 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { MoreHorizontal, Edit } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { useEffect, useState } from 'react';
+import type { Product } from '@/lib/types';
 
 export default function InventoryPage() {
+  const [products, setProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    setProducts(generateProducts());
+  }, []);
+
   const getStockStatus = (stock: number) => {
-    if (stock === 0) return { text: 'ناموجود', variant: 'destructive', progress: 0 };
-    if (stock <= 20) return { text: 'رو به اتمام', variant: 'secondary', progress: (stock / 200) * 100 };
-    return { text: 'موجود', variant: 'default', progress: Math.min((stock / 200) * 100, 100) };
+    if (stock === 0) return { text: 'ناموجود', variant: 'destructive' as const, progress: 0 };
+    if (stock <= 20) return { text: 'رو به اتمام', variant: 'secondary' as const, progress: (stock / 200) * 100 };
+    return { text: 'موجود', variant: 'default' as const, progress: Math.min((stock / 200) * 100, 100) };
   };
+
+  if (products.length === 0) {
+    return <div>در حال بارگذاری موجودی...</div>
+  }
 
   return (
     <Card>

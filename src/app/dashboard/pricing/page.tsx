@@ -1,22 +1,28 @@
 'use client';
 
-import { products } from '@/lib/data';
+import { generateProducts } from '@/lib/data';
 import type { Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Input } from '@/components/ui/input';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { Check, Edit, Save, Trash2, X } from 'lucide-react';
+import { Save, Edit, X } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 
 export default function PricingPage() {
-  const [allProducts, setAllProducts] = useState<Product[]>(products);
+  const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [editingRow, setEditingRow] = useState<string | null>(null);
   const [editedPrice, setEditedPrice] = useState<number | null>(null);
   const { toast } = useToast();
+
+  useEffect(() => {
+    // Generate products on the client-side to avoid hydration errors
+    const clientProducts = generateProducts();
+    setAllProducts(clientProducts);
+  }, []);
 
   const handleEditClick = (product: Product) => {
     setEditingRow(product.id);
@@ -51,10 +57,15 @@ export default function PricingPage() {
   };
 
   const handleStockToggle = (productId: string, currentStock: number) => {
+     // We need to keep the original stock value to restore it.
+     // A better approach would be to store original stock separately if it's complex.
+     // For this toggle, we'll just use a placeholder if restoring.
+    const originalStockValue = allProducts.find(p => p.id === productId)?.stock === 0 ? 100 : allProducts.find(p => p.id === productId)?.stock;
+
     setAllProducts(prevProducts =>
       prevProducts.map(p => {
         if (p.id === productId) {
-          const newStock = p.stock > 0 ? 0 : currentStock > 0 ? currentStock : 100; // if was 0, set to original or 100
+          const newStock = p.stock > 0 ? 0 : (originalStockValue || 100);
           
           toast({
             title: 'موفقیت',
@@ -68,6 +79,9 @@ export default function PricingPage() {
     );
   };
   
+  if (allProducts.length === 0) {
+      return <div>در حال بارگذاری محصولات...</div>;
+  }
 
   return (
     <Card>
@@ -118,15 +132,15 @@ export default function PricingPage() {
                 <TableCell>
                   {editingRow === product.id ? (
                     <div className="flex items-center gap-2">
-                      <Button size="icon" variant="ghost" onClick={() => handleSaveClick(product.id)} tooltip="ذخیره">
+                      <Button size="icon" variant="ghost" onClick={() => handleSaveClick(product.id)}>
                         <Save className="h-4 w-4 text-green-500" />
                       </Button>
-                      <Button size="icon" variant="ghost" onClick={handleCancelClick} tooltip="انصراف">
+                      <Button size="icon" variant="ghost" onClick={handleCancelClick}>
                         <X className="h-4 w-4 text-red-500" />
                       </Button>
                     </div>
                   ) : (
-                    <Button size="icon" variant="ghost" onClick={() => handleEditClick(product)} tooltip="ویرایش قیمت">
+                    <Button size="icon" variant="ghost" onClick={() => handleEditClick(product)}>
                       <Edit className="h-4 w-4" />
                     </Button>
                   )}

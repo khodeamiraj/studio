@@ -1,5 +1,6 @@
+'use client';
 
-import { products } from '@/lib/data';
+import { generateProducts } from '@/lib/data';
 import type { Product } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
@@ -9,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { useEffect, useState } from 'react';
 
 function ProductCard({ product }: { product: Product }) {
   return (
@@ -37,7 +39,7 @@ function ProductCard({ product }: { product: Product }) {
   );
 }
 
-function Filters() {
+function Filters({ products }: { products: Product[] }) {
   const categories = [...new Set(products.map(p => p.type))];
   const carModels = [...new Set(products.map(p => p.carModel))].slice(0, 10); // show top 10 for demo
 
@@ -94,9 +96,19 @@ function Filters() {
 
 
 export default function ProductsPage() {
+  const [products, setProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    setProducts(generateProducts());
+  }, []);
+
+  if (products.length === 0) {
+    return <div>در حال بارگذاری محصولات...</div>
+  }
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-      <Filters />
+      <Filters products={products} />
       <main className="lg:col-span-3">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-3xl font-bold font-headline">کاتالوگ محصولات</h1>
