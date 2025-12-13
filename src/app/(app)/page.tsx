@@ -90,7 +90,7 @@ function FestivalSection() {
         {festivalProducts.map((product) => {
           const discountedPrice = product.price ? product.price * (1 - discount / 100) : null;
           return (
-             <Link key={product.id} href="/products">
+             <Link key={product.id} href={`/products/${product.id}`}>
               <Card className="hover:shadow-xl transition-shadow duration-300 overflow-hidden group bg-card">
                 <CardHeader className="p-0">
                     <div className="relative h-48">

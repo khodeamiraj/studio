@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { generateProducts } from '@/lib/data';
 import type { Product } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -15,26 +16,28 @@ import { useEffect, useState } from 'react';
 function ProductCard({ product }: { product: Product }) {
   return (
     <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-      <div className="relative h-48 w-full bg-secondary">
-        <Image
-          src={product.imageUrl}
-          alt={product.name}
-          fill
-          className="object-cover"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          data-ai-hint={product.imageHint}
-        />
-      </div>
-      <div className="p-4">
-        <h3 className="font-bold text-lg truncate">{product.name}</h3>
-        <p className="text-sm text-muted-foreground">{product.carModel}</p>
-        <div className="mt-4 flex items-center justify-between">
-          <p className="text-lg font-semibold text-accent">
-            {product.price ? `${new Intl.NumberFormat('fa-IR').format(product.price)} تومان` : 'قیمت روز'}
-          </p>
-          <Button size="sm">افزودن به سبد</Button>
-        </div>
-      </div>
+        <Link href={`/products/${product.id}`}>
+            <div className="relative h-48 w-full bg-secondary">
+                <Image
+                src={product.imageUrl}
+                alt={product.name}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                data-ai-hint={product.imageHint}
+                />
+            </div>
+            <div className="p-4">
+                <h3 className="font-bold text-lg truncate">{product.name}</h3>
+                <p className="text-sm text-muted-foreground">{product.carModel}</p>
+                <div className="mt-4 flex items-center justify-between">
+                <p className="text-lg font-semibold text-accent">
+                    {product.price ? `${new Intl.NumberFormat('fa-IR').format(product.price)} تومان` : 'قیمت روز'}
+                </p>
+                <Button size="sm" variant="outline">مشاهده</Button>
+                </div>
+            </div>
+      </Link>
     </Card>
   );
 }
