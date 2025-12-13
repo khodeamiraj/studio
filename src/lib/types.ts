@@ -9,9 +9,9 @@ export type Product = {
   stock: number;
   imageUrl: string;
   imageHint: string;
-  innerDiameter?: number;
-  outerDiameter?: number;
-  height?: number;
+  innerDiameter?: string;
+  outerDiameter?: string;
+  height?: string;
 };
 
 export type Order = {
