@@ -10,7 +10,7 @@ import useFestivalStore from '@/hooks/use-festival-store';
 import { generateProducts } from '@/lib/data';
 import type { Product } from '@/lib/types';
 import { useState, useEffect } from 'react';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel';
 
 const heroImage = PlaceHolderImages.find(img => img.id === 'hero-background');
 const categoryImages = {
@@ -132,8 +132,6 @@ function FestivalSection() {
             )
           })}
         </CarouselContent>
-        <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
-        <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
       </Carousel>
     </section>
   );
