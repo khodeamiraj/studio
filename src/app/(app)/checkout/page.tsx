@@ -26,7 +26,10 @@ const checkoutSchema = z.object({
   firstName: z.string().min(2, { message: 'نام باید حداقل ۲ حرف داشته باشد.' }),
   lastName: z.string().min(2, { message: 'نام خانوادگی باید حداقل ۲ حرف داشته باشد.' }),
   phone: z.string().regex(/^09\d{9}$/, { message: 'شماره موبایل معتبر نیست.' }),
-  address: z.string().min(10, { message: 'آدرس باید حداقل ۱۰ حرف داشته باشد.' }),
+  province: z.string().min(2, { message: 'نام استان باید حداقل ۲ حرف داشته باشد.' }),
+  city: z.string().min(2, { message: 'نام شهر باید حداقل ۲ حرف داشته باشد.' }),
+  streetAddress: z.string().min(5, { message: 'آدرس پستی باید حداقل ۵ حرف داشته باشد.' }),
+  buildingNumber: z.string().min(1, { message: 'پلاک را وارد کنید.' }),
   postalCode: z.string().regex(/^\d{10}$/, { message: 'کد پستی باید ۱۰ رقم باشد.' }),
 });
 
@@ -53,7 +56,10 @@ export default function CheckoutPage() {
       firstName: '',
       lastName: '',
       phone: '',
-      address: '',
+      province: '',
+      city: '',
+      streetAddress: '',
+      buildingNumber: '',
       postalCode: '',
     },
   });
@@ -90,7 +96,7 @@ export default function CheckoutPage() {
           </CardHeader>
           <CardContent>
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <form id="checkout-form" onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <FormField
                     control={form.control}
@@ -132,32 +138,75 @@ export default function CheckoutPage() {
                     </FormItem>
                   )}
                 />
+                 <div className="grid sm:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="province"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>استان</FormLabel>
+                          <FormControl>
+                            <Input placeholder="مثال: تهران" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="city"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>شهر</FormLabel>
+                          <FormControl>
+                            <Input placeholder="مثال: تهران" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                </div>
                 <FormField
                   control={form.control}
-                  name="address"
+                  name="streetAddress"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>آدرس کامل</FormLabel>
+                      <FormLabel>آدرس پستی</FormLabel>
                       <FormControl>
-                        <Textarea placeholder="آدرس دقیق خود را برای ارسال وارد کنید" {...field} />
+                        <Textarea placeholder="خیابان اصلی، کوچه، فرعی و ..." {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                 <FormField
-                  control={form.control}
-                  name="postalCode"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>کد پستی</FormLabel>
-                      <FormControl>
-                        <Input placeholder="کد پستی ۱۰ رقمی بدون خط تیره" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                <div className="grid sm:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="buildingNumber"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>پلاک</FormLabel>
+                          <FormControl>
+                            <Input placeholder="پلاک ساختمان" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="postalCode"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>کد پستی</FormLabel>
+                          <FormControl>
+                            <Input placeholder="کد پستی ۱۰ رقمی بدون خط تیره" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                </div>
               </form>
             </Form>
           </CardContent>
@@ -184,7 +233,7 @@ export default function CheckoutPage() {
             </div>
           </CardContent>
           <CardFooter>
-            <Button type="submit" form="checkout-form" className="w-full" onClick={form.handleSubmit(onSubmit)}>
+            <Button type="submit" form="checkout-form" className="w-full">
               پرداخت و ثبت نهایی سفارش
             </Button>
           </CardFooter>
