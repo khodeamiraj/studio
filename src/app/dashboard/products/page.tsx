@@ -6,8 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { MoreHorizontal, PlusCircle, Edit } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
+import { MoreHorizontal, PlusCircle, Edit, Trash2 } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
 import { EditPriceDialog } from '@/components/dashboard/edit-price-dialog';
@@ -83,12 +83,16 @@ export default function ProductsPage() {
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
+                        <DropdownMenuItem>ویرایش محصول</DropdownMenuItem>
                         <DropdownMenuItem onSelect={() => setEditingProduct(product)}>
                            <Edit className="ml-2 h-4 w-4" />
                            ویرایش قیمت
                         </DropdownMenuItem>
-                        <DropdownMenuItem>ویرایش</DropdownMenuItem>
-                        <DropdownMenuItem className="text-destructive focus:text-destructive">حذف</DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem className="text-destructive focus:text-destructive">
+                          <Trash2 className="ml-2 h-4 w-4" />
+                          حذف
+                        </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
