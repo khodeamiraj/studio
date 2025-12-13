@@ -9,10 +9,12 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableRow, TableHead, TableHeader } from '@/components/ui/table';
-import { ShoppingCart } from 'lucide-react';
+import { ShoppingCart, Plus, Minus } from 'lucide-react';
+import { Input } from '@/components/ui/input';
 
 export default function ProductDetailPage() {
   const [product, setProduct] = useState<Product | null>(null);
+  const [quantity, setQuantity] = useState(1);
   const params = useParams();
   const { id } = params;
 
@@ -33,6 +35,15 @@ export default function ProductDetailPage() {
     if (stock <= 20) return { text: 'رو به اتمام', variant: 'secondary' as const };
     return { text: 'موجود', variant: 'default' as const };
   };
+  
+  const handleQuantityChange = (amount: number) => {
+    setQuantity(prev => {
+        const newQuantity = prev + amount;
+        if (newQuantity < 1) return 1;
+        if (newQuantity > product.stock) return product.stock;
+        return newQuantity;
+    })
+  }
 
   const stockStatus = getStockStatus(product.stock);
 
@@ -92,8 +103,24 @@ export default function ProductDetailPage() {
             )}
           </CardContent>
 
-          <div className="mt-8">
-            <Button size="lg" className="w-full text-lg">
+          <div className="mt-8 flex gap-4">
+            <div className="flex items-center">
+                <Button size="icon" variant="outline" onClick={() => handleQuantityChange(-1)} disabled={quantity <= 1}>
+                    <Minus className="h-4 w-4" />
+                </Button>
+                <Input
+                    type="number"
+                    className="w-16 text-center mx-2"
+                    value={quantity}
+                    onChange={(e) => setQuantity(Math.max(1, Math.min(product.stock, Number(e.target.value))))}
+                    min="1"
+                    max={product.stock}
+                />
+                <Button size="icon" variant="outline" onClick={() => handleQuantityChange(1)} disabled={quantity >= product.stock}>
+                    <Plus className="h-4 w-4" />
+                </Button>
+            </div>
+            <Button size="lg" className="flex-grow text-lg" disabled={product.stock === 0}>
               <ShoppingCart className="ml-2 h-5 w-5" />
               افزودن به سبد خرید
             </Button>
