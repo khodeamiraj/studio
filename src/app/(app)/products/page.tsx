@@ -1,6 +1,7 @@
+
 import { products } from '@/lib/data';
 import type { Product } from '@/lib/types';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
