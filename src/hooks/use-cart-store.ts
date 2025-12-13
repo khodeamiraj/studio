@@ -3,7 +3,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { CartItem, Product } from '@/lib/types';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from '@/hooks/use-toast';
 
 interface CartState {
   items: CartItem[];
@@ -20,7 +20,6 @@ const useCartStore = create<CartState>()(
     (set, get) => ({
       items: [],
       addToCart: (product, quantity) => {
-        const { toast } = useToast.getState();
         const existingItem = get().items.find((item) => item.product.id === product.id);
 
         if (existingItem) {
