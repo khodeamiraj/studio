@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, ShoppingCart, User } from 'lucide-react';
 import { Logo } from './logo';
 import useCartStore from '@/hooks/use-cart-store';
@@ -78,6 +78,9 @@ export default function Header() {
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="right" className="bg-primary text-primary-foreground">
+                   <SheetHeader>
+                    <SheetTitle className="sr-only">Menu</SheetTitle>
+                  </SheetHeader>
                   <div className="flex flex-col space-y-4 pt-10">
                     {navLinks.map((link) => (
                       <Link key={link.href} href={link.href} className="text-lg hover:underline">
