@@ -36,21 +36,33 @@ function FestivalSection() {
   const { isActive, days, hours, discount, productIds } = useFestivalStore();
   const [products, setProducts] = useState<Product[]>([]);
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    setIsClient(true);
     setProducts(generateProducts());
   }, []);
 
   useEffect(() => {
-    if (!isActive) return;
+    if (!isActive || !isClient) return;
 
     const totalSeconds = (days * 24 * 60 * 60) + (hours * 60 * 60);
     let remainingSeconds = totalSeconds;
+
+    // Set initial time immediately
+    if (remainingSeconds > 0) {
+      const d = Math.floor(remainingSeconds / (3600 * 24));
+      const h = Math.floor((remainingSeconds % (3600 * 24)) / 3600);
+      const m = Math.floor((remainingSeconds % 3600) / 60);
+      const s = Math.floor(remainingSeconds % 60);
+      setTimeLeft({ days: d, hours: h, minutes: m, seconds: s });
+    }
 
     const interval = setInterval(() => {
       remainingSeconds -= 1;
       if (remainingSeconds < 0) {
         clearInterval(interval);
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
         return;
       }
       
@@ -63,9 +75,9 @@ function FestivalSection() {
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [isActive, days, hours]);
+  }, [isActive, days, hours, isClient]);
 
-  if (!isActive || productIds.length === 0) {
+  if (!isActive || productIds.length === 0 || !isClient) {
     return null;
   }
 
@@ -97,12 +109,12 @@ function FestivalSection() {
         }}
         className="w-full"
       >
-        <CarouselContent className="-ml-4">
+        <CarouselContent className="-ml-4 pb-4">
           {festivalProducts.map((product) => {
             const discountedPrice = product.price ? product.price * (1 - discount / 100) : null;
             return (
               <CarouselItem key={product.id} className="pl-4 basis-4/5 sm:basis-1/2 md:basis-1/2 lg:basis-1/3">
-                 <Link href={`/products/${product.id}`}>
+                 <Link href={`/products/${product.id}`} className="h-full block">
                     <Card className="hover:shadow-xl transition-shadow duration-300 group bg-card flex overflow-hidden h-full">
                         <div className="relative w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0">
                           <Image
