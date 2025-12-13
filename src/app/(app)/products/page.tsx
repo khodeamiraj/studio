@@ -23,7 +23,7 @@ function ProductCard({ product }: { product: Product }) {
                 alt={product.name}
                 fill
                 className="object-cover"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
                 data-ai-hint={product.imageHint}
                 />
             </div>
@@ -47,7 +47,7 @@ function Filters({ products }: { products: Product[] }) {
   const carModels = [...new Set(products.map(p => p.carModel))].slice(0, 10); // show top 10 for demo
 
   return (
-    <aside className="lg:col-span-1 space-y-6">
+    <aside className="lg:col-span-1 space-y-6 lg:sticky lg:top-8">
         <Card>
             <CardHeader>
                 <CardTitle className="text-lg">جستجو</CardTitle>
@@ -113,10 +113,10 @@ export default function ProductsPage() {
     <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
       <Filters products={products} />
       <main className="lg:col-span-3">
-        <div className="flex justify-between items-center mb-6">
-          <h1 className="text-3xl font-bold font-headline">کاتالوگ محصولات</h1>
+        <div className="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
+          <h1 className="text-2xl sm:text-3xl font-bold font-headline">کاتالوگ محصولات</h1>
           <Select defaultValue="newest">
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger className="w-full sm:w-[180px]">
               <SelectValue placeholder="مرتب‌سازی بر اساس" />
             </SelectTrigger>
             <SelectContent>

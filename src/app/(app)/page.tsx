@@ -72,19 +72,19 @@ function FestivalSection() {
   const festivalProducts = products.filter(p => productIds.includes(p.id));
 
   return (
-    <section className="bg-destructive/10 border-2 border-dashed border-destructive rounded-lg p-8">
+    <section className="bg-destructive/10 border-2 border-dashed border-destructive rounded-lg p-6 sm:p-8">
       <div className="text-center mb-8">
         <h2 className="text-3xl font-bold font-headline text-destructive flex items-center justify-center gap-2">
           <Flame className="h-8 w-8" />
           جشنواره فروش ویژه
         </h2>
         <p className="text-muted-foreground mt-2">محصولات منتخب با تخفیف استثنایی!</p>
-        <div className="mt-4 flex items-center justify-center gap-4 text-xl font-bold font-mono bg-card p-3 rounded-lg max-w-sm mx-auto">
+        <div className="mt-4 flex items-center justify-center gap-2 sm:gap-4 text-lg sm:text-xl font-bold font-mono bg-card p-3 rounded-lg max-w-sm mx-auto">
             <Clock className="h-6 w-6 text-primary"/>
-            <div className="flex gap-1 items-baseline"><span>{String(timeLeft.days).padStart(2, '0')}</span><span className="text-sm">روز</span></div>:
-            <div className="flex gap-1 items-baseline"><span>{String(timeLeft.hours).padStart(2, '0')}</span><span className="text-sm">ساعت</span></div>:
-            <div className="flex gap-1 items-baseline"><span>{String(timeLeft.minutes).padStart(2, '0')}</span><span className="text-sm">دقیقه</span></div>:
-            <div className="flex gap-1 items-baseline"><span>{String(timeLeft.seconds).padStart(2, '0')}</span><span className="text-sm">ثانیه</span></div>
+            <div className="flex gap-1 items-baseline"><span>{String(timeLeft.days).padStart(2, '0')}</span><span className="text-xs sm:text-sm">روز</span></div>:
+            <div className="flex gap-1 items-baseline"><span>{String(timeLeft.hours).padStart(2, '0')}</span><span className="text-xs sm:text-sm">ساعت</span></div>:
+            <div className="flex gap-1 items-baseline"><span>{String(timeLeft.minutes).padStart(2, '0')}</span><span className="text-xs sm:text-sm">دقیقه</span></div>:
+            <div className="flex gap-1 items-baseline"><span>{String(timeLeft.seconds).padStart(2, '0')}</span><span className="text-xs sm:text-sm">ثانیه</span></div>
         </div>
       </div>
       <Carousel
@@ -99,10 +99,10 @@ function FestivalSection() {
           {festivalProducts.map((product) => {
             const discountedPrice = product.price ? product.price * (1 - discount / 100) : null;
             return (
-              <CarouselItem key={product.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
+              <CarouselItem key={product.id} className="pl-4 basis-4/5 sm:basis-1/2 md:basis-1/2 lg:basis-1/3">
                  <Link href={`/products/${product.id}`}>
                     <Card className="hover:shadow-xl transition-shadow duration-300 group bg-card flex overflow-hidden h-full">
-                        <div className="relative w-32 h-32 flex-shrink-0">
+                        <div className="relative w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0">
                           <Image
                             src={product.imageUrl}
                             alt={product.name}
@@ -110,18 +110,18 @@ function FestivalSection() {
                             className="object-cover"
                             data-ai-hint={product.imageHint}
                           />
-                           <div className="absolute top-1 left-1 bg-destructive text-destructive-foreground font-bold text-sm p-1.5 rounded-full leading-none">
+                           <div className="absolute top-1 left-1 bg-destructive text-destructive-foreground font-bold text-xs sm:text-sm p-1 sm:p-1.5 rounded-full leading-none">
                               <span>%{discount}</span>
                           </div>
                         </div>
-                    <div className="p-3 flex flex-col justify-center">
-                      <CardTitle className="font-headline text-base truncate">{product.name}</CardTitle>
-                      <CardDescription className="text-muted-foreground text-sm mt-1">{product.carModel}</CardDescription>
+                    <div className="p-2 sm:p-3 flex flex-col justify-center">
+                      <CardTitle className="font-headline text-sm sm:text-base truncate">{product.name}</CardTitle>
+                      <CardDescription className="text-muted-foreground text-xs sm:text-sm mt-1">{product.carModel}</CardDescription>
                       <div className="mt-2">
                         {product.price && discountedPrice && (
                            <p className="text-xs text-muted-foreground line-through">{new Intl.NumberFormat('fa-IR').format(product.price)} تومان</p>
                         )}
-                        <p className="text-lg font-bold text-primary">
+                        <p className="text-base sm:text-lg font-bold text-primary">
                             {discountedPrice ? `${new Intl.NumberFormat('fa-IR').format(discountedPrice)} تومان` : 'قیمت ویژه'}
                         </p>
                       </div>
@@ -140,9 +140,9 @@ function FestivalSection() {
 
 export default function HomePage() {
   return (
-    <div className="space-y-16">
+    <div className="space-y-12 sm:space-y-16">
       {/* Hero Section */}
-      <section className="relative h-[50vh] min-h-[400px] rounded-lg overflow-hidden -mt-8 -mx-8">
+      <section className="relative h-[50vh] min-h-[350px] sm:min-h-[400px] rounded-lg overflow-hidden -mt-8 -mx-4 sm:-mx-6 lg:-mx-8">
         {heroImage && 
           <Image
             src={heroImage.imageUrl}
@@ -155,8 +155,8 @@ export default function HomePage() {
         }
         <div className="absolute inset-0 bg-primary/70" />
         <div className="relative h-full flex flex-col items-center justify-center text-center text-primary-foreground p-4">
-          <h1 className="text-4xl md:text-6xl font-extrabold font-headline tracking-tight">AutoPartHub</h1>
-          <p className="mt-4 text-lg md:text-xl max-w-2xl">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold font-headline tracking-tight">AutoPartHub</h1>
+          <p className="mt-4 text-base sm:text-lg md:text-xl max-w-2xl">
             تولیدکننده پیشرو قطعات موتور خودرو با کیفیت و استاندارد جهانی
           </p>
           <Button asChild size="lg" className="mt-8 bg-accent hover:bg-accent/90 text-accent-foreground">
@@ -173,14 +173,14 @@ export default function HomePage() {
 
       {/* Categories Section */}
       <section>
-        <h2 className="text-3xl font-bold text-center mb-8 font-headline">دسته‌بندی محصولات</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-8 font-headline">دسته‌بندی محصولات</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
           {categories.map((category) => (
             <Link key={category.name} href="/products">
               <Card className="hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
                 <CardHeader className="p-0">
                   {category.image && 
-                    <div className="relative h-48">
+                    <div className="relative h-40 sm:h-48">
                       <Image
                         src={category.image.imageUrl}
                         alt={category.image.description}
@@ -191,9 +191,9 @@ export default function HomePage() {
                     </div>
                   }
                 </CardHeader>
-                <CardContent className="p-6">
-                  <CardTitle className="font-headline">{category.name}</CardTitle>
-                  <p className="text-muted-foreground mt-2">{category.description}</p>
+                <CardContent className="p-4 sm:p-6">
+                  <CardTitle className="font-headline text-lg sm:text-xl">{category.name}</CardTitle>
+                  <p className="text-muted-foreground text-sm mt-2">{category.description}</p>
                 </CardContent>
               </Card>
             </Link>
@@ -202,14 +202,14 @@ export default function HomePage() {
       </section>
 
       {/* Features Section */}
-      <section className="bg-card p-8 rounded-lg">
-        <h2 className="text-3xl font-bold text-center mb-8 font-headline">چرا ما را انتخاب کنید؟</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+      <section className="bg-card p-6 sm:p-8 rounded-lg">
+        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-8 font-headline">چرا ما را انتخاب کنید؟</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
           {features.map((feature) => (
             <div key={feature.title} className="flex flex-col items-center">
               {feature.icon}
-              <h3 className="mt-4 text-xl font-bold font-headline">{feature.title}</h3>
-              <p className="mt-2 text-muted-foreground">{feature.description}</p>
+              <h3 className="mt-4 text-lg sm:text-xl font-bold font-headline">{feature.title}</h3>
+              <p className="mt-2 text-sm sm:text-base text-muted-foreground">{feature.description}</p>
             </div>
           ))}
         </div>

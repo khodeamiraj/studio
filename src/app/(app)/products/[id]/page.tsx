@@ -66,8 +66,8 @@ export default function ProductDetailPage() {
 
   return (
     <Card className="overflow-hidden">
-      <div className="grid md:grid-cols-2 gap-8">
-        <div className="relative h-96 md:h-full min-h-[300px]">
+      <div className="grid md:grid-cols-2 gap-0 md:gap-8">
+        <div className="relative h-64 sm:h-96 md:h-full md:min-h-[300px]">
           <Image
             src={product.imageUrl}
             alt={product.name}
@@ -79,18 +79,18 @@ export default function ProductDetailPage() {
           />
         </div>
         
-        <div className="flex flex-col p-8">
+        <div className="flex flex-col p-4 sm:p-8">
           <CardHeader className="p-0">
-            <CardTitle className="text-3xl font-bold font-headline">{product.name}</CardTitle>
-            <CardDescription className="text-lg text-muted-foreground mt-2">{product.carModel}</CardDescription>
+            <CardTitle className="text-2xl sm:text-3xl font-bold font-headline">{product.name}</CardTitle>
+            <CardDescription className="text-base sm:text-lg text-muted-foreground mt-2">{product.carModel}</CardDescription>
           </CardHeader>
 
           <CardContent className="p-0 mt-6 flex-grow">
             <div className="flex items-center gap-4">
-              <p className="text-3xl font-bold text-accent">
+              <p className="text-2xl sm:text-3xl font-bold text-accent">
                 {product.price ? `${new Intl.NumberFormat('fa-IR').format(product.price)} تومان` : 'تماس بگیرید'}
               </p>
-              <Badge variant={stockStatus.variant} className="text-base px-3 py-1">
+              <Badge variant={stockStatus.variant} className="text-sm px-3 py-1">
                 {stockStatus.text}
               </Badge>
             </div>
@@ -98,21 +98,23 @@ export default function ProductDetailPage() {
             {techSpecs.length > 0 && (
                 <div className="mt-8">
                     <h3 className="text-xl font-bold mb-4">مشخصات فنی</h3>
-                    <Table>
-                        <TableBody>
-                        {techSpecs.map(spec => (
-                            <TableRow key={spec.label}>
-                                <TableHead className="w-[180px]">{spec.label}</TableHead>
-                                <TableCell className="font-mono text-left">{spec.value}</TableCell>
-                            </TableRow>
-                        ))}
-                        </TableBody>
-                    </Table>
+                    <div className="border rounded-lg overflow-hidden">
+                        <Table>
+                            <TableBody>
+                            {techSpecs.map(spec => (
+                                <TableRow key={spec.label}>
+                                    <TableHead className="w-[150px] sm:w-[180px] bg-muted/50">{spec.label}</TableHead>
+                                    <TableCell className="font-mono text-left">{spec.value}</TableCell>
+                                </TableRow>
+                            ))}
+                            </TableBody>
+                        </Table>
+                    </div>
                 </div>
             )}
           </CardContent>
 
-          <div className="mt-8 flex gap-4">
+          <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <div className="flex items-center">
                 <Button size="icon" variant="outline" onClick={() => handleQuantityChange(-1)} disabled={quantity <= 1}>
                     <Minus className="h-4 w-4" />

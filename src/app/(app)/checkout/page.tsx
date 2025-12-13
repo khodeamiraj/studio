@@ -89,8 +89,8 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="grid md:grid-cols-3 gap-8">
-      <div className="md:col-span-2">
+    <div className="grid lg:grid-cols-3 gap-8">
+      <div className="lg:col-span-2">
         <Card>
           <CardHeader>
             <CardTitle>اطلاعات ارسال</CardTitle>
@@ -215,8 +215,8 @@ export default function CheckoutPage() {
         </Card>
       </div>
 
-      <div className="md:col-span-1">
-        <Card>
+      <div className="lg:col-span-1">
+        <Card className="sticky top-8">
           <CardHeader>
             <CardTitle>خلاصه سفارش</CardTitle>
           </CardHeader>

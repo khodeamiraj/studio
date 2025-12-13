@@ -5,75 +5,79 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Input } from '@/components/ui/input';
 import { Plus, Minus, Trash2, ShoppingCart, ArrowLeft } from 'lucide-react';
 import useCartStore from '@/hooks/use-cart-store';
 import { CartItem } from '@/lib/types';
+import { Separator } from '@/components/ui/separator';
 
-function CartItemRow({ item }: { item: CartItem }) {
+function CartItemCard({ item }: { item: CartItem }) {
   const { updateQuantity, removeFromCart } = useCartStore();
 
   const handleQuantityChange = (newQuantity: number) => {
     if (newQuantity > item.product.stock) {
-        // Maybe show a toast? For now, just cap it.
-        updateQuantity(item.product.id, item.product.stock);
+      updateQuantity(item.product.id, item.product.stock);
     } else {
-        updateQuantity(item.product.id, newQuantity);
+      updateQuantity(item.product.id, newQuantity);
     }
   };
 
   const itemTotal = (item.product.price || 0) * item.quantity;
 
   return (
-    <TableRow>
-      <TableCell>
-        <div className="flex items-center gap-4">
+    <Card className="overflow-hidden">
+      <div className="flex gap-4">
+        <div className="relative w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0">
           <Image
             src={item.product.imageUrl}
             alt={item.product.name}
-            width={64}
-            height={64}
-            className="rounded-md object-cover"
+            fill
+            className="object-cover"
           />
-          <div>
-            <p className="font-medium">{item.product.name}</p>
-            <p className="text-sm text-muted-foreground">{item.product.carModel}</p>
+        </div>
+        <div className="flex-1 p-4 flex flex-col">
+          <div className="flex-1">
+            <div className="flex justify-between items-start">
+              <div>
+                <p className="font-bold sm:text-lg">{item.product.name}</p>
+                <p className="text-sm text-muted-foreground">{item.product.carModel}</p>
+              </div>
+              <Button size="icon" variant="ghost" className="text-destructive flex-shrink-0 -mr-2" onClick={() => removeFromCart(item.product.id)}>
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            </div>
+             <p className="text-sm text-muted-foreground mt-2 sm:hidden">
+              {item.product.price ? `قیمت واحد: ${new Intl.NumberFormat('fa-IR').format(item.product.price)} تومان` : 'قیمت نامشخص'}
+            </p>
+          </div>
+          <div className="flex items-center justify-between mt-4">
+            <div className="flex items-center">
+              <Button size="icon" variant="outline" onClick={() => handleQuantityChange(item.quantity - 1)}>
+                <Minus className="h-4 w-4" />
+              </Button>
+              <Input
+                type="number"
+                className="w-16 h-10 text-center mx-2"
+                value={item.quantity}
+                onChange={(e) => handleQuantityChange(Number(e.target.value))}
+                min="1"
+                max={item.product.stock}
+              />
+              <Button size="icon" variant="outline" onClick={() => handleQuantityChange(item.quantity + 1)}>
+                <Plus className="h-4 w-4" />
+              </Button>
+            </div>
+            <div className="text-right">
+              <p className="text-sm text-muted-foreground hidden sm:block">جمع کل</p>
+              <p className="font-bold sm:text-lg">{`${new Intl.NumberFormat('fa-IR').format(itemTotal)} تومان`}</p>
+            </div>
           </div>
         </div>
-      </TableCell>
-      <TableCell className="text-center">
-        {item.product.price ? `${new Intl.NumberFormat('fa-IR').format(item.product.price)}` : '-'}
-      </TableCell>
-      <TableCell>
-        <div className="flex items-center justify-center">
-          <Button size="icon" variant="ghost" onClick={() => handleQuantityChange(item.quantity - 1)}>
-            <Minus className="h-4 w-4" />
-          </Button>
-          <Input
-            type="number"
-            className="w-16 text-center mx-2"
-            value={item.quantity}
-            onChange={(e) => handleQuantityChange(Number(e.target.value))}
-            min="1"
-            max={item.product.stock}
-          />
-          <Button size="icon" variant="ghost" onClick={() => handleQuantityChange(item.quantity + 1)}>
-            <Plus className="h-4 w-4" />
-          </Button>
-        </div>
-      </TableCell>
-      <TableCell className="text-center font-medium">
-        {`${new Intl.NumberFormat('fa-IR').format(itemTotal)} تومان`}
-      </TableCell>
-      <TableCell className="text-center">
-        <Button size="icon" variant="ghost" className="text-destructive" onClick={() => removeFromCart(item.product.id)}>
-          <Trash2 className="h-4 w-4" />
-        </Button>
-      </TableCell>
-    </TableRow>
+      </div>
+    </Card>
   );
 }
+
 
 export default function CartPage() {
   const { items, getTotalPrice } = useCartStore();
@@ -83,14 +87,12 @@ export default function CartPage() {
     setIsClient(true);
   }, []);
 
-
   if (!isClient) {
-    // Render a loading state or nothing on the server
     return (
-        <div className="text-center py-20">
-            <ShoppingCart className="mx-auto h-16 w-16 text-muted-foreground animate-pulse" />
-            <h2 className="mt-4 text-2xl font-bold">در حال بارگذاری سبد خرید...</h2>
-        </div>
+      <div className="text-center py-20">
+        <ShoppingCart className="mx-auto h-16 w-16 text-muted-foreground animate-pulse" />
+        <h2 className="mt-4 text-2xl font-bold">در حال بارگذاری سبد خرید...</h2>
+      </div>
     );
   }
 
@@ -109,46 +111,47 @@ export default function CartPage() {
       </div>
     );
   }
-  
+
   const totalPrice = getTotalPrice();
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-2xl font-bold">سبد خرید شما</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>محصول</TableHead>
-              <TableHead className="text-center">قیمت واحد</TableHead>
-              <TableHead className="text-center">تعداد</TableHead>
-              <TableHead className="text-center">جمع کل</TableHead>
-              <TableHead><span className="sr-only">حذف</span></TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {items.map((item) => (
-              <CartItemRow key={item.product.id} item={item} />
-            ))}
-          </TableBody>
-        </Table>
-      </CardContent>
-      <CardFooter className="flex flex-col items-end gap-4 bg-muted/50 p-6">
-        <div className="text-xl font-bold">
-          <span>مبلغ نهایی: </span>
-          <span>{new Intl.NumberFormat('fa-IR').format(totalPrice)} تومان</span>
-        </div>
-        <div className="flex gap-4">
-          <Button asChild variant="outline" size="lg">
-             <Link href="/products">ادامه خرید</Link>
-          </Button>
-          <Button asChild size="lg">
-            <Link href="/checkout">ثبت نهایی و پرداخت</Link>
-          </Button>
-        </div>
-      </CardFooter>
-    </Card>
+    <div className="grid lg:grid-cols-3 gap-8">
+      <div className="lg:col-span-2 space-y-4">
+        <h1 className="text-2xl font-bold">سبد خرید شما ({items.length} محصول)</h1>
+        {items.map((item) => (
+          <CartItemCard key={item.product.id} item={item} />
+        ))}
+      </div>
+      <div className="lg:col-span-1">
+         <Card>
+            <CardHeader>
+                <CardTitle>خلاصه سفارش</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <div className="flex justify-between">
+                    <span>جمع محصولات</span>
+                    <span>{new Intl.NumberFormat('fa-IR').format(totalPrice)} تومان</span>
+                </div>
+                 <div className="flex justify-between">
+                    <span>هزینه ارسال</span>
+                    <span>وابسته به آدرس</span>
+                </div>
+                <Separator />
+                <div className="flex justify-between font-bold text-lg">
+                    <span>مبلغ نهایی:</span>
+                    <span>{new Intl.NumberFormat('fa-IR').format(totalPrice)} تومان</span>
+                </div>
+            </CardContent>
+            <CardFooter className="flex flex-col gap-2">
+                <Button asChild size="lg" className="w-full">
+                    <Link href="/checkout">ثبت نهایی و پرداخت</Link>
+                </Button>
+                 <Button asChild variant="outline" size="lg" className="w-full">
+                    <Link href="/products">ادامه خرید</Link>
+                </Button>
+            </CardFooter>
+        </Card>
+      </div>
+    </div>
   );
 }
