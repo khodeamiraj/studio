@@ -6,14 +6,17 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { MoreHorizontal, Edit } from 'lucide-react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Edit, Save, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { Product } from '@/lib/types';
-import Link from 'next/link';
+import { Input } from '@/components/ui/input';
+import { useToast } from '@/hooks/use-toast';
 
 export default function InventoryPage() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [editingRow, setEditingRow] = useState<string | null>(null);
+  const [editedStock, setEditedStock] = useState<number | null>(null);
+  const { toast } = useToast();
 
   useEffect(() => {
     setProducts(generateProducts());
@@ -23,6 +26,48 @@ export default function InventoryPage() {
     if (stock === 0) return { text: 'ناموجود', variant: 'destructive' as const, progress: 0 };
     if (stock <= 20) return { text: 'رو به اتمام', variant: 'secondary' as const, progress: (stock / 200) * 100 };
     return { text: 'موجود', variant: 'default' as const, progress: Math.min((stock / 200) * 100, 100) };
+  };
+  
+  const handleEditClick = (product: Product) => {
+    setEditingRow(product.id);
+    setEditedStock(product.stock);
+  };
+
+  const handleCancelClick = () => {
+    setEditingRow(null);
+    setEditedStock(null);
+  };
+
+  const handleSaveClick = (productId: string) => {
+    if (editedStock === null || isNaN(editedStock) || editedStock < 0) {
+      toast({
+        variant: 'destructive',
+        title: 'خطا',
+        description: 'لطفاً مقدار موجودی معتبری وارد کنید.',
+      });
+      return;
+    }
+    
+    let productName = '';
+    setProducts(prevProducts =>
+      prevProducts.map(p => {
+        if (p.id === productId) {
+          productName = p.name;
+          return { ...p, stock: editedStock };
+        }
+        return p;
+      })
+    );
+    
+    if (productName) {
+        toast({
+          title: 'موفقیت',
+          description: `موجودی محصول "${productName}" با موفقیت بروزرسانی شد.`,
+        });
+    }
+
+
+    handleCancelClick();
   };
 
   if (products.length === 0) {
@@ -43,40 +88,53 @@ export default function InventoryPage() {
               <TableHead className="w-[150px]">تعداد موجود</TableHead>
               <TableHead className="w-[200px]">سطح موجودی</TableHead>
               <TableHead>وضعیت</TableHead>
-              <TableHead><span className="sr-only">عملیات</span></TableHead>
+              <TableHead className="w-[120px] text-left">عملیات</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {products.map((product) => {
               const stockStatus = getStockStatus(product.stock);
+              const isEditing = editingRow === product.id;
               return (
-                <TableRow key={product.id}>
+                <TableRow key={product.id} className={isEditing ? 'bg-muted/50' : ''}>
                   <TableCell className="font-medium">{product.name}</TableCell>
                   <TableCell>{product.productCode}</TableCell>
-                  <TableCell className="font-mono text-center">{product.stock}</TableCell>
-                  <TableCell>
-                    <Progress value={stockStatus.progress} className="w-full h-2" />
+                  <TableCell className="font-mono text-center">
+                    {isEditing ? (
+                      <Input
+                        type="number"
+                        value={editedStock ?? ''}
+                        onChange={(e) => setEditedStock(Number(e.target.value))}
+                        className="h-8 w-24 mx-auto"
+                      />
+                    ) : (
+                      product.stock
+                    )}
                   </TableCell>
                   <TableCell>
-                    <Badge variant={stockStatus.variant}>{stockStatus.text}</Badge>
+                    <Progress value={getStockStatus(isEditing && editedStock !== null ? editedStock : product.stock).progress} className="w-full h-2" />
                   </TableCell>
                   <TableCell>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button size="icon" variant="ghost">
-                          <MoreHorizontal className="h-4 w-4" />
-                          <span className="sr-only">عملیات</span>
+                    <Badge variant={getStockStatus(isEditing && editedStock !== null ? editedStock : product.stock).variant}>
+                      {getStockStatus(isEditing && editedStock !== null ? editedStock : product.stock).text}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-left">
+                     {isEditing ? (
+                        <div className="flex items-center justify-end gap-2">
+                          <Button size="icon" variant="ghost" onClick={() => handleSaveClick(product.id)}>
+                            <Save className="h-4 w-4 text-green-500" />
+                          </Button>
+                          <Button size="icon" variant="ghost" onClick={handleCancelClick}>
+                            <X className="h-4 w-4 text-red-500" />
+                          </Button>
+                        </div>
+                      ) : (
+                        <Button size="icon" variant="ghost" onClick={() => handleEditClick(product)}>
+                          <Edit className="h-4 w-4" />
+                          <span className="sr-only">ویرایش موجودی</span>
                         </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem asChild>
-                          <Link href="/dashboard/pricing">
-                            <Edit className="ml-2 h-4 w-4" />
-                            ویرایش موجودی
-                          </Link>
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                      )}
                   </TableCell>
                 </TableRow>
               );
