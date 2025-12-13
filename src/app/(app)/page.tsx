@@ -86,38 +86,36 @@ function FestivalSection() {
             <div className="flex gap-1 items-baseline"><span>{String(timeLeft.seconds).padStart(2, '0')}</span><span className="text-sm">ثانیه</span></div>
         </div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {festivalProducts.map((product) => {
           const discountedPrice = product.price ? product.price * (1 - discount / 100) : null;
           return (
              <Link key={product.id} href={`/products/${product.id}`}>
-              <Card className="hover:shadow-xl transition-shadow duration-300 overflow-hidden group bg-card">
-                <CardHeader className="p-0">
-                    <div className="relative h-48">
+                <Card className="hover:shadow-xl transition-shadow duration-300 group bg-card flex overflow-hidden">
+                    <div className="relative w-32 h-32 flex-shrink-0">
                       <Image
                         src={product.imageUrl}
                         alt={product.name}
                         fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="object-cover"
                         data-ai-hint={product.imageHint}
                       />
-                       <div className="absolute top-2 left-2 bg-destructive text-destructive-foreground font-bold text-lg p-2 rounded-full">
+                       <div className="absolute top-1 left-1 bg-destructive text-destructive-foreground font-bold text-sm p-1.5 rounded-full leading-none">
                           <span>%{discount}</span>
                       </div>
                     </div>
-                </CardHeader>
-                <CardContent className="p-4">
-                  <CardTitle className="font-headline text-lg truncate">{product.name}</CardTitle>
-                  <CardDescription className="text-muted-foreground mt-1">{product.carModel}</CardDescription>
-                  <div className="mt-4">
+                <div className="p-3 flex flex-col justify-center">
+                  <CardTitle className="font-headline text-base truncate">{product.name}</CardTitle>
+                  <CardDescription className="text-muted-foreground text-sm mt-1">{product.carModel}</CardDescription>
+                  <div className="mt-2">
                     {product.price && discountedPrice && (
-                       <p className="text-sm text-muted-foreground line-through">{new Intl.NumberFormat('fa-IR').format(product.price)} تومان</p>
+                       <p className="text-xs text-muted-foreground line-through">{new Intl.NumberFormat('fa-IR').format(product.price)} تومان</p>
                     )}
-                    <p className="text-xl font-bold text-primary">
+                    <p className="text-lg font-bold text-primary">
                         {discountedPrice ? `${new Intl.NumberFormat('fa-IR').format(discountedPrice)} تومان` : 'قیمت ویژه'}
                     </p>
                   </div>
-                </CardContent>
+                </div>
               </Card>
             </Link>
           )
