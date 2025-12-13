@@ -19,7 +19,6 @@ export default function PricingPage() {
   const { toast } = useToast();
 
   useEffect(() => {
-    // Generate products on the client-side to avoid hydration errors
     const clientProducts = generateProducts();
     setAllProducts(clientProducts);
   }, []);
@@ -59,24 +58,26 @@ export default function PricingPage() {
   const handleStockToggle = (productId: string) => {
     let productName = '';
     let newStock = 0;
+    let isNowAvailable = false;
 
-    setAllProducts(prevProducts =>
-      prevProducts.map(p => {
-        if (p.id === productId) {
-          productName = p.name;
-          const originalStockValue = p.stock === 0 ? 100 : p.stock;
-          newStock = p.stock > 0 ? 0 : (originalStockValue || 100);
-          return { ...p, stock: newStock };
-        }
-        return p;
-      })
-    );
+    setAllProducts(prevProducts => {
+        return prevProducts.map(p => {
+            if (p.id === productId) {
+                productName = p.name;
+                const originalStockValue = p.stock === 0 ? 100 : p.stock;
+                newStock = p.stock > 0 ? 0 : (originalStockValue || 100);
+                isNowAvailable = newStock > 0;
+                return { ...p, stock: newStock };
+            }
+            return p;
+        });
+    });
 
     if (productName) {
-      toast({
-        title: 'موفقیت',
-        description: `وضعیت موجودی محصول "${productName}" به ${newStock > 0 ? 'موجود' : 'ناموجود'} تغییر کرد.`,
-      });
+        toast({
+            title: 'موفقیت',
+            description: `وضعیت موجودی محصول "${productName}" به ${isNowAvailable ? 'موجود' : 'ناموجود'} تغییر کرد.`,
+        });
     }
   };
   
@@ -96,7 +97,7 @@ export default function PricingPage() {
               <TableHead>نام محصول</TableHead>
               <TableHead>کد محصول</TableHead>
               <TableHead className="w-[250px]">قیمت (تومان)</TableHead>
-              <TableHead className="w-[150px]">موجودی</TableHead>
+              <TableHead className="w-[200px]">موجودی</TableHead>
               <TableHead className="w-[120px]">عملیات</TableHead>
             </TableRow>
           </TableHeader>
@@ -118,14 +119,14 @@ export default function PricingPage() {
                   )}
                 </TableCell>
                 <TableCell>
-                    <div className="flex items-center space-x-2 space-x-reverse">
+                    <div className="flex items-center gap-2">
                         <Switch
                             id={`stock-switch-${product.id}`}
                             checked={product.stock > 0}
                             onCheckedChange={() => handleStockToggle(product.id)}
                             aria-label="Toggle stock status"
                         />
-                        <Label htmlFor={`stock-switch-${product.id}`}>
+                        <Label htmlFor={`stock-switch-${product.id}`} className="cursor-pointer">
                             {product.stock > 0 ? `موجود (${product.stock})` : 'ناموجود'}
                         </Label>
                     </div>
