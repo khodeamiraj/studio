@@ -65,18 +65,18 @@ export default function DashboardLayout({
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton asChild tooltip="موجودی انبار">
-                  <Link href="/dashboard/inventory">
-                    <Wrench />
-                    <span>موجودی انبار</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
                 <SidebarMenuButton asChild tooltip="گزارشات">
                   <Link href="#">
                     <LineChart />
                     <span>گزارشات</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="موجودی انبار">
+                  <Link href="/dashboard/inventory">
+                    <Wrench />
+                    <span>موجودی انبار</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
