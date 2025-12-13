@@ -10,6 +10,7 @@ import { MoreHorizontal, Edit } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useEffect, useState } from 'react';
 import type { Product } from '@/lib/types';
+import Link from 'next/link';
 
 export default function InventoryPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -68,9 +69,11 @@ export default function InventoryPage() {
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuItem>
-                          <Edit className="ml-2 h-4 w-4" />
-                          ویرایش موجودی
+                        <DropdownMenuItem asChild>
+                          <Link href="/dashboard/pricing">
+                            <Edit className="ml-2 h-4 w-4" />
+                            ویرایش موجودی
+                          </Link>
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
