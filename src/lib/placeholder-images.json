@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-background",
+      "description": "A modern factory floor with automotive parts manufacturing.",
+      "imageUrl": "https://images.unsplash.com/photo-1655876726270-2caec425d0cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxpbmR1c3RyaWFsJTIwZmFjdG9yeXxlbnwwfHx8fDE3NjU2MTQ3NDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "industrial factory"
+    },
+    {
+      "id": "product-seat",
+      "description": "A close-up of a valve seat.",
+      "imageUrl": "https://images.unsplash.com/photo-1763836393413-3b79e6b4560a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlbmdpbmUlMjBwYXJ0fGVufDB8fHx8MTc2NTYyNDEyN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "engine part"
+    },
+    {
+      "id": "product-gate",
+      "description": "A close-up of a valve guide (gate).",
+      "imageUrl": "https://images.unsplash.com/photo-1764835746713-34a671e73569?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtZXRhbCUyMHR1YmV8ZW58MHx8fHwxNzY1NjI0MTI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "metal tube"
+    },
+    {
+      "id": "product-cylinder-head",
+      "description": "A complete cylinder head assembly.",
+      "imageUrl": "https://images.unsplash.com/photo-1606577924006-27d39b132ae2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYXIlMjBlbmdpbmV8ZW58MHx8fHwxNzY1NjI0MTI2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car engine"
+    },
+    {
+      "id": "product-shim",
+      "description": "A small metal shim.",
+      "imageUrl": "https://images.unsplash.com/photo-1643960988248-53fd45e0a3af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtZXRhbCUyMHdhc2hlcnxlbnwwfHx8fDE3NjU2MjQxMjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "metal washer"
+    },
+    {
+      "id": "product-valve-seal",
+      "description": "A valve stem seal.",
+      "imageUrl": "https://images.unsplash.com/photo-1562330094-4a3730591558?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxydWJiZXIlMjBzZWFsfGVufDB8fHx8MTc2NTYyNDEyNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rubber seal"
+    },
+    {
+      "id": "product-misc",
+      "description": "Various small auto parts.",
+      "imageUrl": "https://images.unsplash.com/photo-1759419281480-bacc913c9606?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtZXRhbCUyMHBhcnRzfGVufDB8fHx8MTc2NTYyNDEyNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "metal parts"
+    }
+  ]
 }

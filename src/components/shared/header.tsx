@@ -1,0 +1,65 @@
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Menu, ShoppingCart, User } from 'lucide-react';
+import { Logo } from './logo';
+
+const navLinks = [
+  { href: '/', label: 'خانه' },
+  { href: '/products', label: 'محصولات' },
+  { href: '/dashboard', label: 'پنل مدیریت' },
+];
+
+export default function Header() {
+  return (
+    <header className="bg-primary shadow-md">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          <div className="flex items-center gap-4">
+            <Link href="/">
+              <Logo />
+            </Link>
+          </div>
+
+          <nav className="hidden md:flex items-center space-x-reverse space-x-4">
+            {navLinks.map((link) => (
+              <Button key={link.href} asChild variant="link" className="text-primary-foreground/80 hover:text-primary-foreground text-base">
+                <Link href={link.href}>{link.label}</Link>
+              </Button>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="icon" className="text-primary-foreground/80 hover:text-primary-foreground">
+              <ShoppingCart className="h-5 w-5" />
+              <span className="sr-only">سبد خرید</span>
+            </Button>
+            <Button variant="ghost" size="icon" className="text-primary-foreground/80 hover:text-primary-foreground">
+              <User className="h-5 w-5" />
+              <span className="sr-only">پروفایل کاربر</span>
+            </Button>
+            <div className="md:hidden">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon" className="text-primary-foreground/80 hover:text-primary-foreground">
+                    <Menu className="h-6 w-6" />
+                    <span className="sr-only">باز کردن منو</span>
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="right" className="bg-primary text-primary-foreground">
+                  <div className="flex flex-col space-y-4 pt-10">
+                    {navLinks.map((link) => (
+                      <Link key={link.href} href={link.href} className="text-lg hover:underline">
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                </SheetContent>
+              </Sheet>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
