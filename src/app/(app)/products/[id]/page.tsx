@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { generateProducts } from '@/lib/data';
 import type { Product } from '@/lib/types';
@@ -11,12 +11,15 @@ import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableRow, TableHead, TableHeader } from '@/components/ui/table';
 import { ShoppingCart, Plus, Minus } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import useCartStore from '@/hooks/use-cart-store';
 
 export default function ProductDetailPage() {
   const [product, setProduct] = useState<Product | null>(null);
   const [quantity, setQuantity] = useState(1);
   const params = useParams();
+  const router = useRouter();
   const { id } = params;
+  const { addToCart } = useCartStore();
 
   useEffect(() => {
     if (id) {
@@ -25,6 +28,12 @@ export default function ProductDetailPage() {
       setProduct(foundProduct || null);
     }
   }, [id]);
+  
+  const handleAddToCart = () => {
+    if (!product) return;
+    addToCart(product, quantity);
+    router.push('/cart');
+  };
 
   if (!product) {
     return <div>در حال بارگذاری اطلاعات محصول...</div>;
@@ -120,7 +129,7 @@ export default function ProductDetailPage() {
                     <Plus className="h-4 w-4" />
                 </Button>
             </div>
-            <Button size="lg" className="flex-grow text-lg" disabled={product.stock === 0}>
+            <Button size="lg" className="flex-grow text-lg" disabled={product.stock === 0} onClick={handleAddToCart}>
               <ShoppingCart className="ml-2 h-5 w-5" />
               افزودن به سبد خرید
             </Button>

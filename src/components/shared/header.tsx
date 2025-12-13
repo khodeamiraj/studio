@@ -1,8 +1,12 @@
+'use client';
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, ShoppingCart, User } from 'lucide-react';
 import { Logo } from './logo';
+import useCartStore from '@/hooks/use-cart-store';
+import { useEffect, useState } from 'react';
 
 const navLinks = [
   { href: '/', label: 'خانه' },
@@ -11,6 +15,19 @@ const navLinks = [
 ];
 
 export default function Header() {
+  const { getTotalItems } = useCartStore();
+  const [totalItems, setTotalItems] = useState(0);
+
+  // This useEffect ensures that we get the cart count on the client-side
+  // to avoid hydration mismatch errors.
+  useEffect(() => {
+    setTotalItems(getTotalItems());
+    const unsubscribe = useCartStore.subscribe(
+      (state) => setTotalItems(state.getTotalItems())
+    );
+    return () => unsubscribe();
+  }, [getTotalItems]);
+
   return (
     <header className="bg-primary shadow-md">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -30,9 +47,16 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="text-primary-foreground/80 hover:text-primary-foreground">
-              <ShoppingCart className="h-5 w-5" />
-              <span className="sr-only">سبد خرید</span>
+             <Button asChild variant="ghost" size="icon" className="relative text-primary-foreground/80 hover:text-primary-foreground">
+              <Link href="/cart">
+                <ShoppingCart className="h-5 w-5" />
+                {totalItems > 0 && (
+                  <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-accent-foreground text-xs font-bold">
+                    {totalItems}
+                  </span>
+                )}
+                <span className="sr-only">سبد خرید</span>
+              </Link>
             </Button>
             <Button variant="ghost" size="icon" className="text-primary-foreground/80 hover:text-primary-foreground">
               <User className="h-5 w-5" />

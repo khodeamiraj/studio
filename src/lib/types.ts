@@ -29,3 +29,8 @@ export type StatCard = {
   icon: React.ReactNode;
   change: string;
 };
+
+export type CartItem = {
+  product: Product;
+  quantity: number;
+};
