@@ -1,7 +1,7 @@
 import { orders } from '@/lib/data';
 import type { Order } from '@/lib/types';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
@@ -85,7 +85,7 @@ export default function OrdersPage() {
           </TableBody>
         </Table>
       </CardContent>
-      <CardFooter>
+      <CardFooter className="justify-center border-t p-4">
         <Pagination>
             <PaginationContent>
                 <PaginationItem>
@@ -113,12 +113,4 @@ export default function OrdersPage() {
       </CardFooter>
     </Card>
   );
-}
-
-function CardFooter({ children }: { children: React.ReactNode }) {
-    return (
-      <div className="flex items-center justify-center border-t p-4">
-        {children}
-      </div>
-    );
 }

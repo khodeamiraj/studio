@@ -6,30 +6,8 @@ import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { orders } from '@/lib/data';
 import type { Order, StatCard } from '@/lib/types';
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  ChartLegend,
-  ChartLegendContent,
-} from "@/components/ui/chart"
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
+import { RevenueChart } from '@/components/shared/revenue-chart';
 
-const chartData = [
-  { month: 'فروردین', revenue: 18600000 },
-  { month: 'اردیبهشت', revenue: 30500000 },
-  { month: 'خرداد', revenue: 23700000 },
-  { month: 'تیر', revenue: 7300000 },
-  { month: 'مرداد', revenue: 20900000 },
-  { month: 'شهریور', revenue: 21400000 },
-]
-
-const chartConfig = {
-  revenue: {
-    label: "درآمد",
-    color: "hsl(var(--accent))",
-  },
-}
 
 const stats: StatCard[] = [
   { title: 'درآمد کل', value: '۱۲۰,۴۵۰,۰۰۰ تومان', icon: <DollarSign className="h-4 w-4 text-muted-foreground" />, change: '+۲۰.۱٪ از ماه قبل' },
@@ -77,15 +55,7 @@ export default function DashboardPage() {
             <CardTitle>نمودار درآمد ۶ ماه گذشته</CardTitle>
           </CardHeader>
           <CardContent>
-             <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-              <BarChart data={chartData}>
-                <CartesianGrid vertical={false} />
-                <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} />
-                <YAxis tickFormatter={(value) => `${value / 1000000}م`} />
-                <ChartTooltip content={<ChartTooltipContent />} />
-                <Bar dataKey="revenue" fill="var(--color-revenue)" radius={4} />
-              </BarChart>
-            </ChartContainer>
+            <RevenueChart />
           </CardContent>
         </Card>
 
