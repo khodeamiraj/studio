@@ -7,6 +7,7 @@ import {
   LineChart,
   Settings,
   Wrench,
+  DollarSign,
 } from 'lucide-react';
 import {
   SidebarProvider,
@@ -64,6 +65,14 @@ export default function DashboardLayout({
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
+               <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="موجودی انبار">
+                  <Link href="/dashboard/inventory">
+                    <Wrench />
+                    <span>موجودی انبار</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild tooltip="گزارشات">
                   <Link href="#">
@@ -73,10 +82,10 @@ export default function DashboardLayout({
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton asChild tooltip="موجودی انبار">
-                  <Link href="/dashboard/inventory">
-                    <Wrench />
-                    <span>موجودی انبار</span>
+                <SidebarMenuButton asChild tooltip="مدیریت قیمت">
+                  <Link href="/dashboard/pricing">
+                    <DollarSign />
+                    <span>مدیریت قیمت</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
