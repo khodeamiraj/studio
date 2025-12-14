@@ -70,26 +70,28 @@ export default function Header() {
               <span className="sr-only">پروفایل کاربر</span>
             </Button>
             <div className="md:hidden">
-              <Sheet>
-                <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="text-primary-foreground/80 hover:text-primary-foreground">
-                    <Menu className="h-6 w-6" />
-                    <span className="sr-only">باز کردن منو</span>
-                  </Button>
-                </SheetTrigger>
-                <SheetContent side="right" className="bg-primary text-primary-foreground">
-                   <SheetHeader>
-                    <SheetTitle className="sr-only">Menu</SheetTitle>
-                  </SheetHeader>
-                  <div className="flex flex-col space-y-4 pt-10">
-                    {navLinks.map((link) => (
-                      <Link key={link.href} href={link.href} className="text-lg hover:underline">
-                        {link.label}
-                      </Link>
-                    ))}
-                  </div>
-                </SheetContent>
-              </Sheet>
+              {isClient && (
+                <Sheet>
+                  <SheetTrigger asChild>
+                    <Button variant="ghost" size="icon" className="text-primary-foreground/80 hover:text-primary-foreground">
+                      <Menu className="h-6 w-6" />
+                      <span className="sr-only">باز کردن منو</span>
+                    </Button>
+                  </SheetTrigger>
+                  <SheetContent side="right" className="bg-primary text-primary-foreground">
+                     <SheetHeader>
+                      <SheetTitle className="sr-only">Menu</SheetTitle>
+                    </SheetHeader>
+                    <div className="flex flex-col space-y-4 pt-10">
+                      {navLinks.map((link) => (
+                        <Link key={link.href} href={link.href} className="text-lg hover:underline">
+                          {link.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </SheetContent>
+                </Sheet>
+              )}
             </div>
           </div>
         </div>
