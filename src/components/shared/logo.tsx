@@ -13,15 +13,20 @@ export function Logo({ className }: { className?: string }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d="M12 20v-4" />
-        <path d="M12 8V4" />
-        <path d="m20 12-4 0" />
-        <path d="M8 12H4" />
-        <path d="m18.36 18.36-2.83-2.83" />
-        <path d="m8.49 8.49-2.83-2.83" />
-        <path d="m18.36 5.64-2.83 2.83" />
-        <path d="m8.49 15.51-2.83 2.83" />
-        <circle cx="12" cy="12" r="3" />
+        <path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16z" />
+        <path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
+        <path d="M12 2v2" />
+        <path d="M12 22v-2" />
+        <path d="m17 20.66-1-1.73" />
+        <path d="m11 4.08-1 1.73" />
+        <path d="m7 20.66 1-1.73" />
+        <path d="m13 4.08 1 1.73" />
+        <path d="M4 12H2" />
+        <path d="M22 12h-2" />
+        <path d="m6.34 17-1.73 1" />
+        <path d="m19.39 8.08-1.73-1" />
+        <path d="m6.34 7 1.73 1" />
+        <path d="m19.39 15.92 1.73 1" />
       </svg>
       <span className="font-headline">AutoPartHub</span>
     </div>
